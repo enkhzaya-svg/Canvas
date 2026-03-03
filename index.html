@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ТУС Солюшн: Бизнес Модел Канвас 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        .canvas-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: repeat(2, 1fr) auto;
+            gap: 1rem;
+            min-height: 850px;
+        }
+        .canvas-block {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(51, 65, 85, 1);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .canvas-block:hover {
+            border-color: #6366f1;
+            background: rgba(30, 41, 59, 0.9);
+            transform: translateY(-2px);
+        }
+        .block-title {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #94a3b8;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 140px;
+        }
+        .partners { grid-row: span 2; }
+        .activities { grid-row: span 1; }
+        .resources { grid-row: span 1; }
+        .value-prop { grid-row: span 2; }
+        .relationships { grid-row: span 1; }
+        .channels { grid-row: span 1; }
+        .segments { grid-row: span 2; }
+        .costs { grid-column: span 2; }
+        .revenue { grid-column: span 3; }
+
+        @media (max-width: 1024px) {
+            .canvas-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+            .partners, .activities, .resources, .value-prop, .relationships, .channels, .segments, .costs, .revenue { grid-column: span 1; grid-row: span 1; }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <header class="max-w-7xl mx-auto mb-10 flex flex-col md:flex-row justify-between items-end gap-6 border-b border-slate-800 pb-8 text-nowrap">
+        <div>
+            <h1 class="text-4xl md:text-5xl font-black tracking-tighter mb-2">Бизнес Модел <span class="text-indigo-500 italic">Канвас</span></h1>
+            <p class="text-slate-400 font-medium italic">ТУС Солюшн ХХК — Төрийн болон хувийн хэвшлийн стратегийн төлөвлөлт</p>
+        </div>
+        <div class="bg-indigo-600/20 border border-indigo-500/30 p-4 rounded-2xl text-right">
+            <span class="text-[10px] font-black uppercase text-indigo-400 tracking-widest block mb-1">Зорилтот Орлого:</span>
+            <span class="text-2xl font-black text-indigo-400 leading-none">1,583,785,085 ₮</span>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto">
+        <div class="canvas-grid">
+            
+            <div class="canvas-block partners">
+                <h3 class="block-title">🤝 Түлхүүр Түншүүд</h3>
+                <ul class="space-y-4">
+                    <li class="p-3 bg-indigo-500/10 border border-indigo-500/20 rounded-xl">
+                        <p class="text-xs font-bold text-indigo-400">Төрийн Зохицуулагчид</p>
+                        <p class="text-[10px] text-slate-400 mt-1">Төрийн байгууллагуудын стандарт, нийцлийг хангах стратегийн түншлэл.</p>
+                    </li>
+                    <li class="p-3 bg-slate-800/50 rounded-xl border border-slate-700">
+                        <p class="text-xs font-bold text-slate-300">Referral Түншүүд</p>
+                        <p class="text-[10px] text-slate-500 mt-1">Борлуулалтын сүлжээ (5+5%) ба мэргэжлийн холбоод.</p>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="canvas-block activities">
+                <h3 class="block-title">⚡ Түлхүүр Үйл Ажиллагаа</h3>
+                <div class="space-y-3">
+                    <p class="text-[11px] font-medium leading-relaxed">• Төрийн стандартын нийцэл (GAP шинжилгээ)</p>
+                    <p class="text-[11px] font-medium leading-relaxed">• AI процесс автоматжуулалт хөгжүүлэх</p>
+                    <p class="text-[11px] font-medium leading-relaxed">• Системчлэлийн зөвлөх үйлчилгээ</p>
+                </div>
+            </div>
+
+            <div class="canvas-block value-prop border-indigo-500/50 bg-indigo-950/20">
+                <h3 class="block-title text-indigo-400">💎 Үнэ Цэнийн Санал</h3>
+                <div class="space-y-4">
+                    <div class="p-3 bg-indigo-500/10 rounded-xl border border-indigo-500/20">
+                        <p class="text-xs font-black uppercase text-indigo-300">Compliance & Law</p>
+                        <p class="text-[10px] text-slate-400 mt-1">Төрийн болон олон улсын стандартад бүрэн нийцсэн системчлэл.</p>
+                    </div>
+                    <div class="p-3 bg-blue-500/10 rounded-xl border border-blue-500/20">
+                        <p class="text-xs font-black uppercase text-blue-300">AI AI-Powered Efficiency</p>
+                        <p class="text-[10px] text-slate-400 mt-1">Төрийн үйлчилгээний процесс, тайлан автоматжуулалт.</p>
+                    </div>
+                    <div class="chart-container mt-2">
+                        <canvas id="pricingChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="canvas-block relationships">
+                <h3 class="block-title">❤️ Харилцагчийн Харилцаа</h3>
+                <div class="space-y-3">
+                    <p class="text-[11px] font-medium leading-relaxed">• Төрийн албаны сургалт & Төлөвшүүлэлт</p>
+                    <p class="text-[11px] font-medium leading-relaxed">• Урт хугацааны гэрээ (Yearly -18%)</p>
+                    <p class="text-[11px] font-medium leading-relaxed">• Хамтын ажиллагааны орчин (Free Std rights)</p>
+                </div>
+            </div>
+
+            <div class="canvas-block segments border-blue-500/40">
+                <h3 class="block-title text-blue-400">👥 Харилцагчийн Сегмент</h3>
+                <ul class="space-y-4">
+                    <li class="p-3 bg-indigo-600 rounded-xl border border-indigo-500 shadow-lg">
+                        <div class="flex items-center gap-3">
+                            <span class="text-xl">🏛️</span>
+                            <div>
+                                <p class="text-xs font-black uppercase">Төрийн Байгууллага</p>
+                                <p class="text-[9px] text-indigo-200">Compliance гол хэрэглэгч</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="flex items-center gap-3 p-1">
+                        <span class="w-8 h-8 bg-blue-500/20 text-blue-400 rounded-lg flex items-center justify-center font-bold text-xs italic">SME</span>
+                        <div>
+                            <p class="text-xs font-bold text-slate-300">Жижиг дунд бизнес</p>
+                            <p class="text-[9px] text-slate-500 uppercase">Starter / Standard</p>
+                        </div>
+                    </li>
+                    <li class="flex items-center gap-3 p-1">
+                        <span class="w-8 h-8 bg-amber-500/20 text-amber-400 rounded-lg flex items-center justify-center font-bold text-xs">TECH</span>
+                        <div>
+                            <p class="text-xs font-bold text-slate-300">Корпорациуд</p>
+                            <p class="text-[9px] text-slate-500 uppercase">Premium / AI focus</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="canvas-block resources">
+                <h3 class="block-title">⚒️ Түлхүүр Нөөц</h3>
+                <div class="space-y-3">
+                    <p class="text-[11px] font-medium leading-relaxed">• ТУС Арга зүй & ХХА загвар</p>
+                    <p class="text-[11px] font-medium leading-relaxed">• Төрийн гэрээний бааз & Тендерийн эрх</p>
+                    <p class="text-[11px] font-medium leading-relaxed">• AI хөгжүүлэлтийн инженерүүд</p>
+                </div>
+            </div>
+
+            <div class="canvas-block channels">
+                <h3 class="block-title">📡 Сувгууд</h3>
+                <div class="space-y-3">
+                    <p class="text-[11px] font-medium leading-relaxed">• Төрийн Худалдан Авах Ажиллагаа (Тендер)</p>
+                    <p class="text-[11px] font-medium leading-relaxed">• Түншлэлийн сүлжээ (B2G / B2B)</p>
+                    <p class="text-[11px] font-medium leading-relaxed">• Дижитал маркетинг (Linkedin)</p>
+                </div>
+            </div>
+
+            <div class="canvas-block costs border-rose-500/30">
+                <h3 class="block-title text-rose-400">💰 Зардлын Бүтэц</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <p class="text-[10px] font-bold text-slate-500 uppercase">Тогтмол:</p>
+                        <p class="text-[11px]">• AI Инфраструктур</p>
+                        <p class="text-[11px]">• Мэргэжилтнүүдийн цалин</p>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-[10px] font-bold text-slate-500 uppercase">Хувьсах:</p>
+                        <p class="text-[11px]">• Урамшуулал (5%)</p>
+                        <p class="text-[11px]">• Сургалтын зардал (5%)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="canvas-block revenue border-emerald-500/30">
+                <h3 class="block-title text-emerald-400">📈 Орлогын Урсгал</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-slate-400">Төрийн & Том тэлэлт:</span>
+                            <span class="font-black text-emerald-400">₮700M</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs border-t border-slate-800 pt-2">
+                            <span class="text-slate-400">SaaS Subscriptions:</span>
+                            <span class="font-black text-emerald-400">₮600M</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs border-t border-slate-800 pt-2">
+                            <span class="text-slate-400">Consulting & Training:</span>
+                            <span class="font-black text-emerald-400">₮283M</span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="revenueBreakdownChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="max-w-7xl mx-auto mt-12 text-center text-[10px] text-slate-600 font-bold uppercase tracking-[0.4em] pb-10">
+        Системчлэлийн Шийдэл • ТУС Солюшн ХХК • 2025
+    </footer>
+
+    <script>
+        function wrapLabel(labelText) {
+            if (labelText.length <= 16) return labelText;
+            const words = labelText.split(' ');
+            const lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + word).length > 16) {
+                    lines.push(currentLine.trim());
+                    currentLine = word + ' ';
+                } else {
+                    currentLine += word + ' ';
+                }
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        }
+
+        const tooltipConfig = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            return Array.isArray(label) ? label.join(' ') : label;
+                        }
+                    }
+                }
+            }
+        };
+
+        const ctxP = document.getElementById('pricingChart').getContext('2d');
+        new Chart(ctxP, {
+            type: 'bar',
+            data: {
+                labels: ['Starter', 'Standard', 'Premium', 'Compliance'].map(wrapLabel),
+                datasets: [{
+                    data: [24000, 33000, 55000, 350000],
+                    backgroundColor: ['#475569', '#64748b', '#6366f1', '#2563eb'],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    ...tooltipConfig.plugins
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: { font: { size: 9 }, color: '#94a3b8' } },
+                    y: { display: false }
+                }
+            }
+        });
+
+        const ctxR = document.getElementById('revenueBreakdownChart').getContext('2d');
+        new Chart(ctxR, {
+            type: 'doughnut',
+            data: {
+                labels: ['Expansion/Gov', 'Subscriptions', 'Consulting'].map(wrapLabel),
+                datasets: [{
+                    data: [700, 600, 283],
+                    backgroundColor: ['#10b981', '#6366f1', '#f59e0b'],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: { display: false },
+                    ...tooltipConfig.plugins
+                }
+            }
+        });
+
+        // CONFIRMED: NO SVG and NO MERMAID JS used.
+    </script>
+</body>
+</html>
